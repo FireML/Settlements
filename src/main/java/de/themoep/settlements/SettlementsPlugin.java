@@ -91,9 +91,7 @@ public class SettlementsPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         instance = this;
-        DaisyLib.get().init(this);
         registerListener(this);
-        logDebug("Using improved API provided by Paper.");
         this.checkDataFolder();
         if (!VaultWrapper.get().isEconomyAvailable()) {
             throw new IllegalStateException("Vault Economy is not available.");

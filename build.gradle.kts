@@ -22,9 +22,6 @@ repositories {
     maven("https://repo.jsinco.dev/releases")
     maven("https://mvn.wesjd.net/")
     maven("https://jitpack.io")
-
-    // OpenToast
-    maven("https://repo.pauli.fyi/releases")
 }
 
 dependencies {
@@ -62,9 +59,11 @@ bukkit {
     description = project.description.toString()
 
     depend = listOf(
+        "DaisyLibPlugin",
         "Vault",
         "LuckPerms",
-        "ChatChannels"
+        "ChatChannels",
+        "Nexo"
     )
 
     generateLibrariesJson = true
@@ -114,9 +113,6 @@ tasks {
         archiveBaseName.set(project.name)
         archiveVersion.set(project.version.toString())
         archiveClassifier.set("")
-
-        relocate("uk.firedev.daisylib", "de.themoep.settlements.libs.daisylib")
-        relocate("de.themoep.inventorygui", "de.themoep.settlements.libs.inventorygui")
     }
     withType<JavaCompile> {
         options.encoding = "UTF-8"
